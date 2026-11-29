@@ -348,7 +348,7 @@ export default class Changes extends View {
         .child(div().px(5).py(1).rounded(4).border_1().border_color(t.border).text_size(10).text_color(t.muted).child(`${this.files.length} files`))
         .child(div().flex_1()).child(div().text_size(11).text_color(t.ansi2).child(`+${add}`)).child(div().text_size(11).text_color(t.ansi1).child(`−${del}`));
 
-    const shell = v_flex().id("changes").size_full().min_h(0).overflow_hidden().bg(t.chrome).border_t(1).border_color(t.border).text_color(t.foreground).text_size(13);
+    const shell = v_flex().id("changes").size_full().min_h(0).overflow_hidden().bg(t.chrome).text_color(t.foreground).text_size(13);
     if (shut) return shell.child(head);
     return shell.track_focus(this.handle)
       .on_key_down((e, cx) => {

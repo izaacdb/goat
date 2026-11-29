@@ -151,7 +151,7 @@ export default class Tabs extends View {
     const badge = pending.length ? h_flex().gap(3).items_center()
       .when(here > 0, el => el.child(div().h(16).min_w(16).px(5).rounded(8).flex().items_center().justify_center().text_size(10.5).font_semibold().bg(t.blocked).text_color(t.background).child(String(here))))
       .when(elsewhere > 0, el => el.child(div().text_size(10.5).text_color(t.dim).child(here ? `+${elsewhere}` : `${elsewhere} elsewhere`))) : null;
-    return h_flex().size_full().min_w(0).pr(6).pl(lightsPadding).gap(0).items_center().bg(t.chrome).border_t(1).border_color(t.border)
+    return h_flex().size_full().min_w(0).pr(6).pl(lightsPadding).gap(0).items_center().bg(t.chrome)
       .on_mouse_up("left", () => { this.pressed = null; })
       .on_scroll_wheel(e => { if (Math.abs(e.delta.y) >= 1) run(e.delta.y > 0 ? "tab.prev" : "tab.next"); })
       .when(Boolean(paneControls), el => el.child(paneControls))

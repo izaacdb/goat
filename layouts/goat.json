@@ -172,7 +172,11 @@
               "min": 280,
               "max": 900,
               "hidden": true,
-              "gap": 8
+              "gap": 8,
+              "divider": {
+                "width": 1,
+                "color": "border"
+              }
             }
           ],
           "padding": 8,
@@ -189,7 +193,11 @@
           }
         }
       ],
-      "resizable": false
+      "resizable": false,
+      "divider": {
+        "width": 1,
+        "color": "border"
+      }
     }
   ],
   "background": "canvas",

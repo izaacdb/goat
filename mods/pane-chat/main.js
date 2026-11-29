@@ -160,17 +160,22 @@ export default class Pane extends View {
       .px(10)
       .gap(8)
       .items_center()
-      .bg(t.background)
+      // Which pane has the keyboard: the frame's accent ring says it, and this bar
+      // agrees quietly — raised and lit on the focused pane, sunk into the terminal
+      // background on the others. No accent bar of its own; beside the ring it read as
+      // a thick double edge next to the clock.
+      .bg(p.focused ? t.chrome : t.background)
       .when(bottom, el => el.border_t(1))
       .when(!bottom, el => el.border_b(1))
       .border_color(t.border)
       .text_size(11)
+
       .on_hover((hovered, cx) => { this.hovered = hovered; cx.notify(); })
       .on_click(() => run("pane.focus", { pane }))
       // clock · provider · model · context · directory
       .when(Boolean(this.clockEl(t)), el => el.child(this.clockEl(t)))
       .when(Boolean(pic), (el) => el.child(pic))
-      .child(div().flex_none().truncate().max_w(260).text_color(t.muted).child(name))
+      .child(div().flex_none().truncate().max_w(260).text_color(p.focused ? t.foreground : t.dim).child(name))
       .when(Boolean(this.modelEl(t)), el => el.child(this.modelEl(t)))
       .when(Boolean(this.contextEl(t)), el => el.child(this.contextEl(t)))
       .child(div().flex_1().truncate().text_color(t.dim).child(folder(p.cwd)))
