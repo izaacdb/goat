@@ -2,7 +2,7 @@
 import { View, div, svg } from "gpui-kit";
 import { v_flex, h_flex, Editor, EditorState } from "gpui-base";
 import { spaces, panes, focused, exec, readTextFile, watchFolder, theme, settings, window, run, openOverlay, nextCommand } from "herdr";
-import { folded, foldToggle, HEADERS, view, setView, inRepo, VIEW_W, VIEW_H } from "./collapse.js";
+import { canFold, folded, foldToggle, HEADERS, view, setView, inRepo, VIEW_W, VIEW_H } from "./collapse.js";
 
 // This section's block in layouts/asks.json.
 const BLOCK = "files-info";
@@ -297,7 +297,7 @@ export default class Files extends View {
 
   render(cx) {
     const t = theme();
-    const shut = folded(BLOCK);
+    const shut = canFold() && folded(BLOCK);
     if (!shut) {
       if (key() !== this.context?.key) this.refresh(cx);
       else this.refreshIfDue(cx);
@@ -315,8 +315,8 @@ export default class Files extends View {
     const shell = v_flex().id("files").size_full().min_h(0).overflow_hidden().bg(t.chrome).text_color(t.foreground).text_size(13)
       .child(h_flex().id("files-head").h(HEADERS[BLOCK]).flex_none().px(12).gap(8).items_center()
         .when(!shut, el => el.border_b(1).border_color(t.border))
-        .cursor_pointer().hover(s => s.bg(t.hover)).on_click((_e, cx) => foldToggle(BLOCK, cx))
-        .child(svg(`mods/workspace-chrome/chevron-${shut ? "right" : "down"}.svg`).size(11).flex_none().text_color(t.dim))
+        .when(canFold(), (el) => el.cursor_pointer().hover(s => s.bg(t.hover)).on_click((_e, cx) => foldToggle(BLOCK, cx)))
+        .when(canFold(), (el) => el.child(svg(`mods/workspace-chrome/chevron-${shut ? "right" : "down"}.svg`).size(11).flex_none().text_color(t.dim)))
         .child(div().flex_none().font_semibold().text_size(12.5).child("Directory"))
         .child(views)
         .child(div().flex_1().min_w(0).truncate().text_right().text_size(12).text_color(t.dim).child(this.root?.split(/[\\/]/).pop() ?? "")));

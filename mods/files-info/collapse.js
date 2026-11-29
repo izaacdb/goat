@@ -6,7 +6,7 @@
 //
 // The same file lives in each section's mod folder (mods import only their own
 // folder). Keep the copies identical.
-import { shared, setShared, run, panes } from "herdr";
+import { shared, setShared, run, panes, layout } from "herdr";
 
 export const KEY = "info.folded";
 // The file/diff modal (mods/file-view) that the two views open, over the tab.
@@ -33,6 +33,19 @@ export const view = () => (shared(VIEW_KEY) === "diff" ? "diff" : "files");
 export const blockFor = (v) => (v === "diff" ? "changes-info" : "files-info");
 // Diff only makes sense where there is a repo: the focused pane's folder has a branch.
 export const inRepo = () => Boolean(panes().find((p) => p.focused)?.branch);
+
+// Where the layout has a tool-window stripe (mods/rail), its buttons open and close
+// each section and the headers don't fold: two ways to shut the same thing, one of
+// them a chevron the other layout needs. Goat, with no stripe, keeps folding.
+function findNode(node, id) {
+  if (node?.id === id) return node;
+  for (const child of node?.children ?? []) {
+    const found = findNode(child, id);
+    if (found) return found;
+  }
+  return null;
+}
+export const canFold = () => !findNode(layout(), "rail");
 
 export const folded = (block) => Boolean((shared(KEY) ?? {})[SECTION[block] ?? block]);
 

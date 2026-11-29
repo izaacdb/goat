@@ -11,7 +11,7 @@
 import { View, div, svg } from "gpui-kit";
 import { v_flex, h_flex, Scrollbar } from "gpui-base";
 import { theme, exec, readTextFile, watchFolder, appHome, checking } from "herdr";
-import { folded, foldToggle, HEADERS } from "./collapse.js";
+import { canFold, folded, foldToggle, HEADERS } from "./collapse.js";
 
 const BLOCK = "artifacts-info";
 const FILE = () => `${appHome()}/mods/artifacts/list.json`;
@@ -76,12 +76,13 @@ export default class Artifacts extends View {
 
   render(cx) {
     const t = theme();
-    const shut = folded(BLOCK);
+    const shut = canFold() && folded(BLOCK);
     const head = h_flex().id("artifacts-head").h(HEADERS[BLOCK]).flex_none().px(10).gap(7).items_center()
       .when(!shut, (el) => el.border_b(1).border_color(t.border))
-      .cursor_pointer().hover((s) => s.bg(t.hover))
-      .on_click((_e, cx) => foldToggle(BLOCK, cx))
-      .child(svg(`mods/workspace-chrome/chevron-${shut ? "right" : "down"}.svg`).size(11).flex_none().text_color(t.dim))
+      .when(canFold(), (el) => el
+        .cursor_pointer().hover((s) => s.bg(t.hover))
+        .on_click((_e, cx) => foldToggle(BLOCK, cx))
+        .child(svg(`mods/workspace-chrome/chevron-${shut ? "right" : "down"}.svg`).size(11).flex_none().text_color(t.dim)))
       .child(div().flex_none().font_semibold().text_size(12).text_color(t.foreground).child("Artifacts"))
       .child(div().flex_1())
       .when(this.list.length > 0, (el) => el.child(div().text_size(10.5).text_color(t.dim).child(String(this.list.length))))

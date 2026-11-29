@@ -6,7 +6,7 @@
 import { View, div, svg } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
 import { focused, agents, exec, hc, notify, theme, appHome, window as appWindow, checking, nextCommand } from "herdr";
-import { folded, foldToggle, HEADERS } from "./collapse.js";
+import { canFold, folded, foldToggle, HEADERS } from "./collapse.js";
 
 const EVERY_MS = 6000;       // how often the panel refreshes while it is shown
 const LABEL_W = 58;
@@ -140,15 +140,15 @@ export default class AgentStatus extends View {
 
   render(cx) {
     const t = theme();
-    const shut = folded(BLOCK);
+    const shut = canFold() && folded(BLOCK);
     const d = this.data, m = d?.mcp, lim = d?.limits;
     const bad = m ? m.servers.filter((x) => x.state !== "ok") : [];
     const mcpColor = !m ? t.dim : m.failed ? t.blocked : m.auth ? t.working : t.done;
 
     const head = h_flex().id("agent-status-head").h(HEADERS[BLOCK]).flex_none().px(12).gap(8).items_center()
       .when(!shut, (el) => el.border_b(1).border_color(t.border))
-      .cursor_pointer().hover((s) => s.bg(t.hover)).on_click((_e, cx) => foldToggle(BLOCK, cx))
-      .child(svg(`mods/workspace-chrome/chevron-${shut ? "right" : "down"}.svg`).size(11).flex_none().text_color(t.dim))
+      .when(canFold(), (el) => el.cursor_pointer().hover((s) => s.bg(t.hover)).on_click((_e, cx) => foldToggle(BLOCK, cx)))
+      .when(canFold(), (el) => el.child(svg(`mods/workspace-chrome/chevron-${shut ? "right" : "down"}.svg`).size(11).flex_none().text_color(t.dim)))
       .child(div().font_semibold().text_size(12.5).child("Status"))
       .child(div().flex_1());
 

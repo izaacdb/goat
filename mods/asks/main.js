@@ -4,7 +4,7 @@
 import { View, div, svg, image } from "gpui-kit";
 import { v_flex, h_flex, InputState, Input } from "gpui-base";
 import { spaces, focused, run, theme, hc, exec, nextCommand, appHome } from "herdr";
-import { folded, foldToggle, HEADERS } from "./collapse.js";
+import { canFold, folded, foldToggle, HEADERS } from "./collapse.js";
 import { readState, update, stillAsking, stillIdle, liveTerminal, wizardOn, declinedOn, logAnswer, age, loadConfig } from "./state.js";
 
 // How long the panel waits for the agent to react to an answer. hc holds a paste or key
@@ -309,12 +309,12 @@ export default class Asks extends View {
     const toggle = (id, label, on, fn) => div().id(id).h(20).px(7).flex_none().flex().items_center().rounded(5).text_size(ts(11)).cursor_pointer()
       .bg(on ? t.selected : t.background).text_color(on ? t.foreground : t.dim).hover((s) => s.text_color(t.foreground))
       .on_click((_e, cx) => { cx.stop_propagation(); fn(); cx.notify(); }).child(label);
-    const shut = folded(BLOCK);
+    const shut = canFold() && folded(BLOCK);
     const shell = v_flex().id("asks").size_full().min_h(0).overflow_hidden().bg(t.chrome).text_color(t.foreground).text_size(ts(13))
       .child(h_flex().id("asks-head").h(HEADERS[BLOCK]).flex_none().px(12).gap(8).items_center()
         .when(!shut, (el) => el.border_b(1).border_color(t.border))
-        .cursor_pointer().hover((s) => s.bg(t.hover)).on_click((_e, cx) => foldToggle(BLOCK, cx))
-        .child(svg(`mods/workspace-chrome/chevron-${shut ? "right" : "down"}.svg`).size(11).flex_none().text_color(t.dim))
+        .when(canFold(), (el) => el.cursor_pointer().hover((s) => s.bg(t.hover)).on_click((_e, cx) => foldToggle(BLOCK, cx)))
+        .when(canFold(), (el) => el.child(svg(`mods/workspace-chrome/chevron-${shut ? "right" : "down"}.svg`).size(11).flex_none().text_color(t.dim)))
         .child(div().flex_none().font_semibold().text_size(12.5).child(this.config?.label ?? "Asks"))
         .child(div().flex_1().min_w(0).truncate().text_right().text_size(ts(12)).text_color(t.dim).child(this.all ? "All spaces" : space?.name ?? ""))
         .child(toggle("asks-all", "All", this.all, () => { this.all = !this.all; localStorage.setItem("scope", this.all ? "all" : "space"); })));

@@ -8,7 +8,7 @@
 import { View, div, svg } from "gpui-kit";
 import { v_flex } from "gpui-base";
 import { theme, run, layout, props, shared, spaces, openOverlay } from "herdr";
-import { folded, foldToggle, setView, view, OPEN } from "./collapse.js";
+import { canFold, folded, foldToggle, setView, view, OPEN } from "./collapse.js";
 
 const SIDES = {
   right: {
@@ -73,7 +73,7 @@ export default class Rail extends View {
 
   lit(root, b) {
     if (b.view && view() !== b.view) return false;
-    return this.shown(root, b.block) && !folded(b.block);
+    return this.shown(root, b.block) && !(canFold() && folded(b.block));
   }
 
   click(b, cx) {
@@ -88,7 +88,7 @@ export default class Rail extends View {
     if (b.view && view() !== b.view) setView(b.view, cx);
     else run("layout.show", { id });
     run("layout.show", { id: side.column });
-    if (folded(id)) foldToggle(id, cx);
+    if (canFold() && folded(id)) foldToggle(id, cx);
     else if (OPEN[id]) run("layout.resize", { id, ...OPEN[id] });
     cx.notify();
   }
