@@ -170,8 +170,10 @@ Config this layout expects: `settings.json` `"font_size": 13`, and `asks.json`
   mod's `me()` and `button()` methods are easy to delete by accident, and `render`
   then throws `not a function`.
 - **Shipped mods belong to Herdr and `asks` to its author.** Clone before editing,
-  and expect an update of the Asks mod to overwrite its patches. This repo ships
-  only the three mods it wrote.
+  and expect an update of the Asks mod to overwrite its patches. The clones are in
+  this repo too, so a second machine can install rather than rebuild them; each
+  keeps its `cloned_from` in `mod.json`, and only `agent-status`, `file-view`,
+  `chat-log`, `rail` and `artifacts` were written here.
 - **`herdr-app do <mod>.<command>` only works for a command the app knows**, and it
   learns them from `mod.json`'s `palette`. Without an entry there the CLI answers
   `unknown command`, even with the mod loaded and listening.

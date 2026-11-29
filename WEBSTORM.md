@@ -117,6 +117,12 @@ copy. Goat's recipe covers `asks`, `files-info`, `changes-info`, `spaces-asks`,
 `tabs-asks` and `pane-chat`; this layout adds three more clones and changes several of
 the same files again.
 
+Those clones are **in this repo** under `mods/`, so the layout can be installed rather
+than rebuilt by hand — see [Install](#install). They keep their `cloned_from` in
+`mod.json`: everything but `rail`, `artifacts`, `agent-status`, `file-view` and
+`chat-log` started as someone else's mod, Herdr's own or the Asks author's, and the
+table below is what changed in each.
+
 | Clone | From | What changed |
 |---|---|---|
 | `workspace-chrome-ide` | `workspace-chrome` | A `props.toolbar` branch: the brand, 76px of lights padding on macOS, nothing else. No collapse button — the left stripe opens and closes the sidebar, and the 76px narrow rail it used to collapse to never looked right. |
@@ -142,6 +148,33 @@ And in the clones Goat already has:
   (`pane.rename`) now beats anything the title heuristics would guess.
 - **The four panel sections** — `rounded(10)`, the 1px border and `bg(background)` all
   go; a tool window is flush, lighter than the editor, with a single top border.
+
+## Install
+
+Everything the layout needs is here except one file. From a clone of this repo, with
+Herdr not running or on another layout:
+
+```sh
+H=~/.config/herdr-app
+cp -R mods/* "$H/mods/"            # overwrites same-named mods
+cp themes/jetbrains.json "$H/themes/"
+cp layouts/webstorm.json "$H/layouts/"
+herdr-app do layout.switch '{"name":"webstorm"}'
+```
+
+Then three settings, none of which travel with a layout:
+
+- `settings.json`: `"zoom": 1.1` — the window is designed at zoom 1 and run at 1.1.
+- `keys.json`: `"cmd-p": "mod.open:picker-named"`, so the key opens the clone that
+  names tabs rather than numbering them.
+- `asks.json`: `{"label": "Questions", "text_scale": 1.08}`, as Goat's recipe says.
+
+Inter travels: the four static weights are in `mods/workspace-chrome-ide/fonts/` with
+their OFL licence, and Herdr loads a mod's `fonts/` folder at start.
+
+The missing file is `mods/artifacts/list.json` — it is a list of someone's own
+artifacts, so it is not in the repo. Until an agent writes one, the Artifacts section
+says so rather than rendering empty.
 
 ## Watch out
 
