@@ -239,6 +239,6 @@ export default class Projects extends View {
           .child(div().flex_none().min_w(0).truncate().text_size(10.5).font_normal().text_color(t.dim).child(tilde(root(), false)))
           .child(this.tool("unfold-all", "expand-all", "Expand all", (cx) => this.unfoldAll(cx), anyFolded))
           .child(this.tool("fold-all", "collapse-all", "Collapse all", (cx) => this.foldAll(foldable, cx), anyOpen))))
-      .child(v_flex().flex_1().min_h(0).pt(2).pb(8).overflow_y_scrollbar().mode("hover").children(rows));
+      .child(v_flex().id("projects-list").flex_1().min_h(0).pt(2).pb(8).overflow_y_scrollbar().mode("always").children(rows));
   }
 }
