@@ -152,8 +152,8 @@ export default class AgentStatus extends View {
       .child(div().font_semibold().text_size(12.5).child("Status"))
       .child(div().flex_1());
 
-    const shell = v_flex().id("agent-status").size_full().min_h(0).rounded(10).overflow_hidden()
-      .bg(t.background).border_1().border_color(t.border).text_color(t.foreground).child(head);
+    const shell = v_flex().id("agent-status").size_full().min_h(0).overflow_hidden()
+      .bg(t.chrome).border_t(1).border_color(t.border).text_color(t.foreground).child(head);
     if (shut) return shell;
 
     const body = v_flex().flex_1().min_h(0).overflow_y_scrollbar().px(12).py(8).gap(6);
@@ -171,7 +171,7 @@ export default class AgentStatus extends View {
 
       // The same switch as KeepingYouAwake's menu bar cup, so the two always agree.
       const aw = d.awake, on = Boolean(aw?.on), ready = Boolean(aw?.installed);
-      const pill = h_flex().id("agent-status-awake").h(19).px(8).gap(5).flex_none().items_center().rounded(10)
+      const pill = h_flex().id("agent-status-awake").h(16).px(6).gap(5).flex_none().items_center().rounded(4)
         .text_size(11).font_semibold()
         .bg(on ? t.accent : t.raised).text_color(on ? t.background : ready ? t.muted : t.dim)
         .when(ready, (el) => el.cursor_pointer()
