@@ -312,7 +312,7 @@ export default class Files extends View {
     const views = h_flex().flex_none().gap(2).items_center()
       .child(seg("info-view-files", "Files", view() === "files", "files"))
       .when(inRepo(), (el) => el.child(seg("info-view-diff", "Diff", view() === "diff", "diff")));
-    const shell = v_flex().id("files").size_full().min_h(0).overflow_hidden().bg(t.chrome).border_t(1).border_color(t.border).text_color(t.foreground).text_size(13)
+    const shell = v_flex().id("files").size_full().min_h(0).overflow_hidden().bg(t.chrome).text_color(t.foreground).text_size(13)
       .child(h_flex().id("files-head").h(HEADERS[BLOCK]).flex_none().px(12).gap(8).items_center()
         .when(!shut, el => el.border_b(1).border_color(t.border))
         .cursor_pointer().hover(s => s.bg(t.hover)).on_click((_e, cx) => foldToggle(BLOCK, cx))

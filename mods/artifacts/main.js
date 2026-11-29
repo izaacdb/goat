@@ -92,7 +92,7 @@ export default class Artifacts extends View {
         .child(svg("mods/artifacts/refresh.svg").size(12)));
 
     const shell = v_flex().id("artifacts").size_full().min_h(0).overflow_hidden()
-      .bg(t.chrome).border_t(1).border_color(t.border).text_size(12);
+      .bg(t.chrome).text_size(12);
     if (shut) return shell.child(head);
     if (!this.list.length) {
       return shell.child(head).child(div().px(10).py(8).text_size(11.5).text_color(t.dim)

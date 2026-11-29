@@ -26,7 +26,7 @@ export default class WorkspaceStatus extends View {
       .on_mouse_down("left", (_e, cx) => cx.stop_propagation())
       .on_click(click)
       .child(svg(icon).size(13));
-    return h_flex().size_full().px(10).gap(14).items_center().bg(t.chrome).border_t(1).border_color(t.border).text_size(11).text_color(t.muted)
+    return h_flex().size_full().px(10).gap(14).items_center().bg(t.chrome).text_size(11).text_color(t.muted)
       .child(label(space?.machine ? "server" : "monitor", space?.machine ?? "This computer"))
       .when(Boolean(space?.branch), el => el.child(label("branch", space.branch)))
       .child(h_flex().gap(6).items_center().child(div().size(6).rounded(3).bg(t.dim)).child(`${list.length} ${list.length === 1 ? "agent" : "agents"}`)

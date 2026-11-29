@@ -29,16 +29,26 @@ the window, or a status bar that stops where the sidebar begins.
 |---|---|
 | `toolbar` | 30px, `workspace-chrome-ide` with `props: {toolbar: true}`, `window_drag`. The product name and icon, and on macOS 76px of left padding so the traffic lights sit inside it. Nothing else — every button that was here moved. |
 | `rail-left` | 32px, `rail` with `props: {side: "left"}`. New (+), Go to (magnifier), then Spaces and Agents. |
-| `sidebar` | 262px, `chrome`, not resizable: `spaces` over `agents`, both weight 1, min 90. |
+| `sidebar` | 262px, `chrome`, not resizable: `spaces` (the `projects` mod) over `agents`, both weight 1, min 90. |
 | `work` | `tabs` (30px, `tabs-asks`) over `main`, the active tab's panes. |
 | `panel` | 334px, `chrome`, gap 0: `asks`, `files-info`, `changes-info` (hidden), `artifacts-info` (hidden), `agent-status` (186px). Herdr's Info panel from Goat, flattened. |
 | `rail` | 32px, `rail` with no props: Questions, Directory, Changes, Status, Artifacts. |
 | `status` | 24px, `workspace-status-ide`. |
 
-The pane frame is `radius 0`, `gap 0`, `border {width: 0}`, `focus {width: 1, color:
-"input"}`, `lone: true`, with Goat's `pane-chat` header pinned under the pane at 24px.
-A pane's focus ring is a grey hairline: no IDE puts an accent-coloured frame around
-the editor, and at `border > 0` or an accent focus colour this reads as a web app.
+**One line, one pixel.** `root`, `body`, `work` and `panel` each carry
+`"divider": {"width": 1, "color": "border"}`, and **no mod draws a border on an edge
+it shares with another block** — every one that did (the panel sections' `border_t`,
+the tab strip's, the status bar's, the stripes' `border_l`/`border_r`) put a second
+hairline beside the divider. Worth measuring rather than eyeballing: on a 2x display a
+correct line is a 2px run of the border colour, and a doubled one is 4px.
+
+The pane frame is `radius 0`, `border {width: 0}`, `gap 1`, `veil 0.15` and
+`focus {width: 1, color: "#3574f0b3"}`, with Goat's `pane-chat` header pinned under the
+pane at 24px. Three goes at "which pane has the keyboard" landed there: a grey hairline
+ring sat beside the window's own divider and read as a 2px smudge; the header alone
+(raised, lit name, the others dim) left split panes with nothing between them; accent at
+70% reads as a blue line beside a grey one, and `gap 1` separates the panes themselves.
+Herdr ignores `lone` where `focus` is concerned, so a tab's only pane is ringed too.
 
 ## The look
 
@@ -88,6 +98,30 @@ Keep the column one even pitch: 24px buttons, 8px gaps, 4px side padding, 8px to
 A rule between the actions and the toggles carries the gap on both sides and makes
 the stripe look uneven.
 
+### `mods/projects` — folders, not space names
+
+The sidebar's top half as a directory tree: a row per folder, the terminals and agents
+running in it underneath, each with its status. A folder row is still a Herdr space —
+clicking one runs `space.select`, right-click opens the space menu, a child row runs
+`pane.focus` — so nothing in the space model is replaced, only how it reads.
+
+Two things to know if you build on it:
+
+- **`space.folder` is where a space was *made*, not where it is.** Nearly every space
+  reports `~/Projects` or `~`, which labels ten rows identically and hangs the wrong
+  agents under them. The row's folder is its first pane's live `cwd`, falling back to
+  `space.folder`.
+- **No nesting by containment.** With a space sitting on `~/Projects` and every project
+  inside it, one parent indents the whole list. Herdr's own order is kept, so
+  `ctrl-1…9` still match what you see.
+
+`props.root` (default `~/Projects`) is what paths are written against, so a row reads
+`herdr`; the root itself sits dim in the header, and anything outside it — or on another
+machine — keeps its whole path. The header also carries Expand all and Collapse all,
+each dim when it would do nothing. A shell child draws the mod's own `shell.svg`: the
+program table's shell glyph is a bare `>_`, which under a folder's chevron reads as a
+second expander.
+
 ### `mods/artifacts` — the Artifacts section
 
 The pages and docs published to claude.ai, newest first, with a document or page icon,
@@ -132,22 +166,28 @@ table below is what changed in each.
 And in the clones Goat already has:
 
 - **`tabs-asks`** — rectangular full-height tabs, `bg(raised)` when active with a 2px
-  accent bar welded to the bottom, no radius, no gap, and the strip's hairline moved
-  from under the tabs to above them. The focused pane's split-right, split-down and
-  zoom buttons sit at the head of the strip, left of the tabs. The Info button and the
-  tab-strip + stand down here: the stripe has a button per section, and the + lives in
-  the stripe. Both go by what the layout contains (`find(root, "rail")`,
-  `find(root, "toolbar")`), so the Goat layout keeps them.
-- **`spaces-asks`** — 26px square full-bleed rows (no side padding on the list, or the
-  selection band floats), and under each name, at 10.5px dim, the folder the space is
-  in, written from `~` or `/` and elided in the middle when it is long. Space chips are
-  a desaturated set rather than the terminal's ANSI colours: eleven bright squares down
+  accent bar welded to the bottom, no radius, no gap, and no border of its own (the
+  `work` column's divider rules the strip off from the editor). The focused pane's
+  split-right, split-down and zoom buttons sit at the head of the strip, left of the
+  tabs. The Info button and the tab-strip + stand down here: the stripe has a button
+  per section, and the + lives in the stripe. Both go by what the layout contains
+  (`find(root, "rail")`, `find(root, "toolbar")`), so the Goat layout keeps them.
+- **`spaces-asks`** — Goat's space list, which `mods/projects` replaced here; it is
+  still in the repo for that layout and as a one-line fallback (point the `spaces`
+  block back at it). 26px square full-bleed rows (no side padding on the list, or the
+  selection band floats), the folder under each name at 10.5px dim, and chips in a
+  desaturated set rather than the terminal's ANSI colours: eleven bright squares down
   the sidebar were the most colourful thing in a grey window. `props: {bare: true}`
-  makes the header a title, because the + moved to the stripe.
-- **`agents-asks`** (a clone of `agents`) — the same density, and a pane's own name
-  (`pane.rename`) now beats anything the title heuristics would guess.
-- **The four panel sections** — `rounded(10)`, the 1px border and `bg(background)` all
-  go; a tool window is flush, lighter than the editor, with a single top border.
+  makes its header a title, because the + moved to the stripe.
+- **`agents-asks`** (a clone of `agents`) — the same density; a pane's own name
+  (`pane.rename`) beats anything the title heuristics would guess; and a row reads
+  **name · space**, what the agent calls itself in full colour and where it lives dim
+  after it, rather than the other way round.
+- **The panel sections** — `rounded(10)`, the border and `bg(background)` all go: a
+  tool window is flush and lighter than the editor, and the column's divider draws the
+  lines between them.
+- **`pane-chat`** — the bar under each pane marks focus as well: raised with a lit name
+  on the focused pane, sunk into the terminal background and dim on the others.
 
 ## Install
 
@@ -211,3 +251,7 @@ says so rather than rendering empty.
   no file it says so instead of rendering empty.
 - Settings, Add machine and the palette hint are in the status bar; the split controls
   are at the head of the tab strip; + and Go to are at the top of the left stripe.
+- The Spaces list reads as folders under `~/Projects`, each with its terminals and
+  agents; Expand all and Collapse all work and go dim when they would do nothing.
+- Every line in the window measures one point: sample a row and a column of a
+  screenshot and look for 4px runs of the border colour.

@@ -153,7 +153,7 @@ export default class AgentStatus extends View {
       .child(div().flex_1());
 
     const shell = v_flex().id("agent-status").size_full().min_h(0).overflow_hidden()
-      .bg(t.chrome).border_t(1).border_color(t.border).text_color(t.foreground).child(head);
+      .bg(t.chrome).text_color(t.foreground).child(head);
     if (shut) return shell;
 
     const body = v_flex().flex_1().min_h(0).overflow_y_scrollbar().px(12).py(8).gap(6);

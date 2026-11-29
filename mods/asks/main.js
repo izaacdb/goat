@@ -310,7 +310,7 @@ export default class Asks extends View {
       .bg(on ? t.selected : t.background).text_color(on ? t.foreground : t.dim).hover((s) => s.text_color(t.foreground))
       .on_click((_e, cx) => { cx.stop_propagation(); fn(); cx.notify(); }).child(label);
     const shut = folded(BLOCK);
-    const shell = v_flex().id("asks").size_full().min_h(0).overflow_hidden().bg(t.chrome).border_t(1).border_color(t.border).text_color(t.foreground).text_size(ts(13))
+    const shell = v_flex().id("asks").size_full().min_h(0).overflow_hidden().bg(t.chrome).text_color(t.foreground).text_size(ts(13))
       .child(h_flex().id("asks-head").h(HEADERS[BLOCK]).flex_none().px(12).gap(8).items_center()
         .when(!shut, (el) => el.border_b(1).border_color(t.border))
         .cursor_pointer().hover((s) => s.bg(t.hover)).on_click((_e, cx) => foldToggle(BLOCK, cx))

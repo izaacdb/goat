@@ -46,9 +46,9 @@
                   "id": "spaces",
                   "type": "block",
                   "content": {
-                    "mod": "spaces-asks",
+                    "mod": "projects",
                     "props": {
-                      "bare": true
+                      "root": "~/Projects"
                     }
                   },
                   "size": {
@@ -113,16 +113,20 @@
                   },
                   "focus": {
                     "width": 1,
-                    "color": "input"
+                    "color": "#3574f0b3"
                   },
                   "radius": 0,
-                  "gap": 0,
-                  "lone": true
+                  "gap": 1,
+                  "veil": 0.15
                 }
               }
             }
           ],
-          "resizable": false
+          "resizable": false,
+          "divider": {
+            "width": 1,
+            "color": "border"
+          }
         },
         {
           "id": "panel",
@@ -193,7 +197,11 @@
           "min": 280,
           "max": 900,
           "background": "chrome",
-          "gap": 0
+          "gap": 0,
+          "divider": {
+            "width": 1,
+            "color": "border"
+          }
         },
         {
           "id": "rail",
@@ -206,7 +214,11 @@
           },
           "resizable": false
         }
-      ]
+      ],
+      "divider": {
+        "width": 1,
+        "color": "border"
+      }
     },
     {
       "id": "status",

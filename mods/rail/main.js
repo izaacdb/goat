@@ -122,12 +122,12 @@ export default class Rail extends View {
   }
 
   render() {
-    const t = theme(), root = layout(), side = this.side(), left = side === SIDES.left;
+    const t = theme(), root = layout(), side = this.side();
     const toggles = side.buttons.filter((b) => find(root, b.block));
     const actions = side.actions ?? [];
-    return v_flex().size_full().bg(t.chrome).border_color(t.border)
-      .when(left, (el) => el.border_r(1))
-      .when(!left, (el) => el.border_l(1))
+    // No edge of its own: the `body` row's divider draws every vertical line in the
+    // window, so a border here would sit beside it as a second one.
+    return v_flex().size_full().bg(t.chrome)
       .pt(8).px(4).gap(8).items_center()
       // One even column: the actions sit on the same 8px pitch as the toggles, with
       // no rule between the groups — the rule's own gaps made the stripe look uneven.
