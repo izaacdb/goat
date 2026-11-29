@@ -85,10 +85,11 @@ the buttons open (`sidebar` or `panel`), the buttons (each a block id, a label a
 icon), and for the left side a list of `actions` — the + and Go to, which run instead
 of toggling and never light up.
 
-A button is **lit** when its block and its column are both out and the section is not
-folded. Clicking a lit button hides the block, and the last one out hides the column
-too, so the sidebar or the panel disappears rather than sitting there empty. Clicking
-an unlit one shows both, and unfolds the section if it was folded.
+A button is **lit** when its block and its column are both out. Clicking a lit button
+hides the block, and the last one out hides the column too, so the sidebar or the panel
+disappears rather than sitting there empty. Clicking an unlit one shows both. It asks
+`canFold()` before reading a section's fold state: here nothing folds, and a stale
+`info.folded` flag would otherwise leave a button dark beside an open section.
 
 Directory and Changes are two blocks but one section (`collapse.js`), so their buttons
 call `setView` instead of showing a block — a stripe that stacked both would be
@@ -185,7 +186,11 @@ And in the clones Goat already has:
   after it, rather than the other way round.
 - **The panel sections** — `rounded(10)`, the border and `bg(background)` all go: a
   tool window is flush and lighter than the editor, and the column's divider draws the
-  lines between them.
+  lines between them. Their headers don't fold either: with the stripe opening and
+  closing each section, a chevron on every header is a second way to shut the same
+  thing. They ask `canFold()` (in `collapse.js`, true only where the layout has no
+  `rail` block) before drawing the chevron, before making the header clickable and
+  before honouring a stored fold — so Goat, with no stripe, folds as it always did.
 - **`pane-chat`** — the bar under each pane marks focus as well: raised with a lit name
   on the focused pane, sunk into the terminal background and dim on the others.
 

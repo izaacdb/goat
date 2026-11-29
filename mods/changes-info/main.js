@@ -1,7 +1,7 @@
 import { View, div, svg } from "gpui-kit";
 import { v_flex, h_flex, InputState, Input, Scrollbar, v_virtual_list } from "gpui-base";
 import { spaces, panes, focused, exec, readTextFile, watchFolder, theme, settings, window, openOverlay, nextCommand } from "herdr";
-import { folded, foldToggle, HEADERS, view, setView, inRepo, VIEW_W, VIEW_H } from "./collapse.js";
+import { canFold, folded, foldToggle, HEADERS, view, setView, inRepo, VIEW_W, VIEW_H } from "./collapse.js";
 
 // The Diff half of the Info panel's Files section (a clone of the shipped `changes`).
 const BLOCK = "changes-info";
@@ -322,7 +322,7 @@ export default class Changes extends View {
   }
 
   render(cx) {
-    const shut = folded(BLOCK);
+    const shut = canFold() && folded(BLOCK);
     if (!shut) {
       if (key() !== this.context?.key) this.refresh(cx);
       else this.refreshIfDue(cx);
@@ -341,8 +341,8 @@ export default class Changes extends View {
     const enabled = Boolean(this.message.trim() && this.root && !this.busy && !this.loading);
     const head = h_flex().id("changes-head").h(HEADERS[BLOCK]).flex_none().px(12).gap(8).items_center()
         .when(!shut, el => el.border_b(1).border_color(t.border))
-        .cursor_pointer().hover(s => s.bg(t.hover)).on_click((_e, cx) => foldToggle(BLOCK, cx))
-        .child(svg(`mods/workspace-chrome/chevron-${shut ? "right" : "down"}.svg`).size(11).flex_none().text_color(t.dim))
+        .when(canFold(), (el) => el.cursor_pointer().hover(s => s.bg(t.hover)).on_click((_e, cx) => foldToggle(BLOCK, cx)))
+        .when(canFold(), (el) => el.child(svg(`mods/workspace-chrome/chevron-${shut ? "right" : "down"}.svg`).size(11).flex_none().text_color(t.dim)))
         .child(div().flex_none().font_semibold().text_size(12.5).child("Directory"))
         .child(views)
         .child(div().px(5).py(1).rounded(4).border_1().border_color(t.border).text_size(10).text_color(t.muted).child(`${this.files.length} files`))
