@@ -321,7 +321,7 @@ export default class Asks extends View {
     if (shut) return shell;
     return shell
       .child(div().px(10).py(4).flex_none().text_size(ts(11)).text_color(t.dim).child(`${pending.length} waiting · ${today} answered today`))
-      .child(v_flex().id("asks-list").flex_1().min_h(0).overflow_y_scrollbar().px(8).pb(8).gap(8)
+      .child(v_flex().id("asks-list").flex_1().min_h(0).overflow_y_scrollbar().mode("always").px(8).pb(8).gap(8)
         .children(pending.map((a) => this.card(a, t, now)))
         .when(pending.length === 0, (el) => el.child(div().p(10).text_size(ts(12)).text_color(t.dim).child(`No questions waiting in ${this.all ? "any space" : space?.name ?? "this space"}. Agents show up here when they stop to ask you something.`)))
         .when(done.length > 0, (el) => el.child(v_flex().w_full().gap(2).pt(6)
