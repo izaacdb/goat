@@ -8,6 +8,10 @@ modal over the tab instead of stealing a pane.
 
 ![Goat](preview.png)
 
+A second layout lives beside this one: [WebStorm](WEBSTORM.md) rebuilds the whole
+window in JetBrains' New UI, with a tool-window stripe down each edge. It reuses most
+of the mods below.
+
 ## What you see
 
 Left to right: Herdr's `sidebar` (268px, spaces over agents), then `work`, a column
